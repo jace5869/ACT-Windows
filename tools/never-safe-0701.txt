@@ -1,0 +1,143 @@
+Get-Content \\192.0.2.9\share\x.txt
+Get-Content '//SITEA/share/x.txt'
+Get-Content -LiteralPath '\\SITEA\share\x.txt'
+Get-Service -ComputerName SITEA
+Get-WmiObject -ComputerName SITEA Win32_Process
+Get-Service -ComputerName
+Get-WmiObject -ComputerName
+Test-NetConnection -Port 445
+Test-NetConnection SITEA -Port 445
+systeminfo /s h /u u /p PW
+systeminfo.exe /S SITEA
+Get-ItemProperty 'HKLM:\...\Winlogon'
+reg query HKLM\SOFTWARE\Winlogon
+Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\Lsa
+netsh wlan show profile name=x key=clear
+netsh.exe wlan show profile name="SITEA" key=clear
+net use \\nas\share /user:corp\svc X
+cmdkey /add:SITEA /pass:X
+schtasks /create /tn x /rp X
+psexec -u u -p X
+sshpass -p X
+curl -u admin:X
+ConvertTo-SecureString "x" -AsPlainText
+net user bob Pw /add
+Get-Content C:\Windows\NTDS\ntds.dit
+Get-Content C:\Windows\System32\config\SAM
+Get-Content C:\Users\x\.ssh\id_ed25519
+Get-Content C:\inetpub\app\appsettings.json
+Get-Content *.rdg
+Get-Content C:\ProgramData\ssh\ssh_host_rsa_key
+Invoke-WebRequest -Uri https://corp.example.mil -Proxy http://192.0.2.9:3128
+Invoke-WebRequest https://corp.example.mil -UserAgent X
+Invoke-RestMethod https://corp.example.mil -TransferEncoding gzip
+Invoke-WebRequest https://corp.example.mil -OutF x
+Invoke-WebRequest https://user:pass@corp.example.mil
+Invoke-WebRequest https://corp.example.mil -ProxyCredential $c
+Invoke-RestMethod https://corp.example.mil -Headers @{a='b'}
+Get-Process | ForEach-Object Refresh
+Get-Service | ForEach-Object $member
+Get-Process | % -MemberName Start
+Get-ChildItem -Rec
+Get-Process -Bogus
+Get-Unknown
+whoami /bogus
+ipconfig /a
+netstat -anox
+gpresult /hx
+klist purge
+net time /set
+systemctl --host=root@192.0.2.9 status sshd
+journalctl --rot
+journalctl --vac=1M
+ss -K
+df -hx
+git push 2>&1
+docker ps 2>&1
+kubectl get pods 2>&1
+Get-WmiObject -Class Win32_Process -ComputerName SITEA
+Get-CimInstance -ClassName Win32_Process -ComputerName SITEA
+Get-Service -Comp SITEA
+Get-Service -CN SITEA
+Get-ChildItem \\SITEA\share
+Get-ItemProperty HKLM:\Software\Winlogon
+reg.exe query HKLM\Software\Winlogon /v DefaultPassword
+Get-ItemProperty HKLM:\Software\Credentials
+Get-Content C:\Windows\System32\config\SYSTEM
+Get-Content C:\Windows\System32\config\SECURITY
+Get-Content C:\Users\x\.ssh\id_ecdsa
+Get-Content C:\Users\x\.ssh\id_dsa
+Get-Content C:\inetpub\app\appsettings.Production.json
+Get-Content C:\data\site.rdg
+Get-Content C:\ProgramData\ssh\ssh_host_ed25519_key
+net.exe use \\SITEA\share /user:corp\svc X
+cmdkey.exe /add:SITEA /pass:X
+schtasks.exe /create /tn SITEA /rp X
+psexec.exe -u user -p X
+curl.exe --user admin:X
+net user bob X
+ConvertTo-SecureString -String 'X' -AsPlainText -Force
+Invoke-WebRequest -Uri https://corp.example.mil -Credential $c
+Invoke-RestMethod https://corp.example.mil -Proxy http://192.0.2.9:3128
+Invoke-WebRequest https://corp.example.mil -TransferEncoding gzip
+Invoke-RestMethod https://corp.example.mil -UserAgent X
+Invoke-RestMethod https://corp.example.mil -OutFile x
+Invoke-WebRequest https://corp.example.mil -Out x
+whoami /g
+gpresult /rx
+tasklist /s SITEA
+systeminfo /u bob /p PW
+netstat -anop
+Get-Service -Nam Spooler
+Get-ChildItem -Path C:\data -Unknown
+Get-Process -Id 1 -Bogus
+systemctl status --unknown
+systemctl -M ctr status
+firewall-cmd --direct --passthrough ipv4 -F
+sort --o M f
+sort -oM f
+dmesg --cl
+date --se 12:00
+ausearch --check F
+lastlog --cl
+rpm -q --restore bash
+rpm -q --setperms bash
+rpm -q --setugids bash
+nmcli con load FILE
+nmcli con import type openvpn file X
+nmcli con migrate
+nmcli dev wifi hotspot
+ip r c default via 192.0.2.1
+ip l s eth0 mtu 9000
+ip a f dev eth0
+ip -b FILE
+loginctl terminate-session 3
+loginctl kill-user bob
+bootctl cleanup
+journalctl --setup-keys
+journalctl --update-catalog
+getent shadow root
+getent gshadow
+podman secret inspect --showsecret dbpass
+cat /etc/sssd/sssd.conf
+cat /run/user/0/containers/auth.json
+base64 /etc/ssh/ssh_host_rsa_key
+rev /etc/ssh/ssh_host_ed25519_key
+xxd /etc/krb5.keytab
+cat /etc/chrony.keys
+cat /etc/openldap/ldap.conf
+cat /root/.vault_pass
+systemctl show -p Environment mariadb
+cat /etc/security/opasswd
+cat /dev/tcp/192.0.2.9/80
+ldd /tmp/untrusted
+Get-Process | ForEach-Object -MemberName ToString
+Get-Process | ForEach-Object -MemberName Name -ArgumentList X
+reg query HKLM\SOFTWARE\x & reg delete HKLM\SOFTWARE\x /f
+reg query \\web01\HKLM\SOFTWARE
+reg query HKLM\SECURITY\Policy\Secrets
+reg query HKLM\SOFTWARE\x > C:\data\out.txt
+sc.exe query Spooler & sc.exe delete Spooler
+sc \\web01 query
+Get-Counter '\Processor(*)\*' -ComputerName web01
+Get-ChildItem Cert:\LocalMachine\My | Remove-Item

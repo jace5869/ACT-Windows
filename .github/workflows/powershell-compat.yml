@@ -1,0 +1,46 @@
+name: PowerShell compatibility
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-powershell-51:
+    name: Windows PowerShell 5.1 (unsigned)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Windows PowerShell 5.1 and run self-tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5) {
+              throw "Expected Windows PowerShell 5.x, got $($PSVersionTable.PSVersion)"
+          }
+          $env:ACT_NO_BANNER = '1'
+          powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\act.ps1 -Test
+          if ($LASTEXITCODE -ne 0) {
+              throw "act.ps1 self-tests failed under Windows PowerShell 5.1 (exit $LASTEXITCODE)"
+          }
+
+  powershell-7:
+    name: PowerShell 7
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run self-tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:ACT_NO_BANNER = '1'
+          pwsh -NoLogo -NoProfile -File .\act.ps1 -Test
+          if ($LASTEXITCODE -ne 0) {
+              throw "act.ps1 self-tests failed under PowerShell 7 (exit $LASTEXITCODE)"
+          }
