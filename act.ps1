@@ -21755,8 +21755,8 @@ cmd /c "del /s /q C:\x"
         $alternatingResults += @{ StdOut = ('changed ' + $alternatingIndex); StdErr = ''; ExitCode = 0 }
     }
     $loopAlternating = Invoke-ActTaskWithScriptedProvider 'change the loop probe variables and verify them' $alternatingReplies $alternatingResults
-    Assert-Equal 4 $loopAlternating.ExitCode 'loop: progress-repeat alternation terminates at per-task ceiling'
-    Assert-Equal 12 $loopAlternating.ExecutorCalls.Count 'loop: per-task repeat ceiling permits bounded recovery attempts'
+    Assert-Equal 4 $loopAlternating.ExitCode 'loop: progress-repeat alternation ends at the six-changes limit'
+    Assert-Equal 6 $loopAlternating.ExecutorCalls.Count 'loop: a step stops after six changes without a check that proves the result'
     Assert-True ($loopAlternating.RepliesRemaining -gt 0) 'loop: alternating model stops before the max-step/scripted-reply limit'
 
     $failedReplies = @(
